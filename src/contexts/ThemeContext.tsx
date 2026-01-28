@@ -18,15 +18,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setMounted(true);
-    // Load theme from localStorage
-    const savedTheme = localStorage.getItem('theme') as Theme;
-    if (savedTheme && (savedTheme === 'light' || savedTheme === 'dark')) {
-      setThemeState(savedTheme);
-    } else {
-      // Check system preference
-      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      setThemeState(systemTheme);
-    }
+    // Always use light theme as default, ignore system preference
+    setThemeState('light');
   }, []);
 
   useEffect(() => {
@@ -44,8 +37,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     root.classList.remove('light', 'dark');
     root.classList.add(theme);
     
-    // Save to localStorage
-    localStorage.setItem('theme', theme);
+    // Don't save to localStorage to maintain light theme as default
   }, [theme, mounted]);
 
   const setTheme = (newTheme: Theme) => {

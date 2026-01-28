@@ -26,7 +26,6 @@ export function AppHeader({ user, onLogout }: AppHeaderProps) {
         </div>
         
         <div className="flex items-center space-x-3">
-          {/* <ThemeToggle /> */}
           <Avatar className="w-8 h-8">
             <AvatarFallback className="bg-[#F5F5F5] text-primary-foreground text-sm font-medium">
               {user.name.split(' ').map(n => n[0]).join('').toUpperCase()}
